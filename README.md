@@ -6,23 +6,18 @@
 
 ## 安装
 
-先启动一次计算服务客户端，随后完全退出。在 Magpie 中配置好至少一个聊天模型，保持本机网关运行。在终端执行以下命令安装正式版插件。
+先启动一次计算服务客户端，随后完全退出。在 Magpie 中配置好至少一个聊天模型，保持本机网关运行。在终端执行以下命令安装插件。
 
 ```sh
 magpie plugin add github:whzxc/magpie-agent-scnet
 magpie models scnet
 ```
 
-也可以从 [Releases](https://github.com/whzxc/magpie-agent-scnet/releases/latest) 下载单文件，保存在固定目录，在该目录执行对应命令。正式版任选一种安装方式。Dev 可独立安装。
-
-| 客户端 | 单文件安装 | Agent ID |
-| --- | --- | --- |
-| 计算服务 | `magpie plugin add ./scnet.agent.mjs` | `scnet` |
-| 计算服务 Dev | `magpie plugin add ./scnet-dev.agent.mjs` | `scnet-dev` |
+也可以从 [Releases](https://github.com/whzxc/magpie-agent-scnet/releases/latest) 下载 `scnet.agent.mjs`，保存在固定目录，在该目录执行 `magpie plugin add ./scnet.agent.mjs`。两种安装方式任选一种。
 
 ## 选择模型
 
-在 Magpie 的 Agent 列表中找到 SCNet，选择模型或路由组。也可以使用命令行。将下面的模型 ID 换成 `magpie models scnet` 列出的值。Dev 用户请将命令中的 `scnet` 换成 `scnet-dev`。
+在 Magpie 的 Agent 列表中找到 SCNet，选择模型或路由组。也可以使用命令行。将下面的模型 ID 换成 `magpie models scnet` 列出的值。
 
 ```sh
 magpie scnet group/daily
@@ -46,8 +41,8 @@ magpie scnet disconnect
 
 再次打开客户端，新任务将使用恢复后的配置。若不再需要插件，在 Magpie 的插件列表中移除即可。
 
-## 从源码构建
+## 从源码安装
 
-安装 Node.js 22 或更新版本，在仓库根目录执行 `npm run check` 和 `npm run build`。两个独立的插件文件会生成在 `dist/`。无需安装 npm 依赖。
+在仓库根目录执行 `magpie plugin add ./scnet.agent.mjs`。插件无需构建，也没有 npm 依赖。
 
 [MIT License](LICENSE)
