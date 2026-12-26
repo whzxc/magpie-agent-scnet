@@ -1,0 +1,20 @@
+{
+  "name": "magpie-agent-scnet",
+  "version": "0.1.0",
+  "description": "Connect SCNet Client to the local Magpie model gateway.",
+  "license": "MIT",
+  "repository": "github:whzxc/magpie-agent-scnet",
+  "type": "module",
+  "magpie": {
+    "agent": "./scnet.agent.mjs",
+    "summary": {
+      "en": "Use Magpie models and routing groups in SCNet Client.",
+      "zh": "在计算服务客户端使用 Magpie 的模型和路由组。"
+    }
+  },
+  "files": ["scnet.agent.mjs", "build.mjs"],
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --check scnet.agent.mjs && node --check build.mjs"
+  }
+}
